@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DonpisitCv03</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap");
+      @import url("https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
+
+      /* --- Global Styles & Variables --- */
+      :root {
+        --bg-color: #060135;
+        --text-color: #ffffff;
+        --border-color: rgba(255, 255, 255, 0.3);
+        /* สีเส้นขอบอื่นๆ ยังคงเดิม */
+        --button-bg: #ffffff;
+        --button-text: #060135;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        font-family: "Poppins", sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1496px;
+        margin: 0 auto;
+        padding: 0 120px;
+      }
+
+      section {
+        padding-top: 80px;
+        padding-bottom: 80px;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Bebas Neue", sans-serif;
+        font-weight: 400;
+        line-height: 1;
+        color: var(--text-color);
+      }
+
+      a {
+        text-decoration: none;
+        color: var(--text-color);
+        transition: opacity 0.3s ease;
+      }
+
+      a:hover {
+        opacity: 0.8;
+      }
+
+      .section-divider {
+        border-bottom: 1px solid #484848;
+        /* กำหนดสีเส้นคั่นหลักตามที่ขอ */
+      }
+
+      /* --- Social Icons --- */
+      .social-links {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+      }
+
+      .social-icon {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 40px;
+        height: 40px;
+        background-color: #222222;
+        /* พื้นหลังสีดำที่คุณต้องการ */
+        border: 1px solid #222222;
+        /* เปลี่ยนเส้นขอบให้เป็นสีเดียวกันกับพื้นหลัง */
+        border-radius: 50%;
+        font-size: 18px;
+        color: var(--text-color);
+        /* สีไอคอนเป็นสีขาว */
+      }
+
+      /* --- Buttons --- */
+      .btn {
+        display: inline-block;
+        padding: 12px 24px;
+        border-radius: 50px;
+        font-weight: 600;
+        text-align: center;
+      }
+
+      .btn-primary {
+        background-color: #4a6cfd;
+        /* สีฟ้า */
+        color: #0a0a0a;
+        /* สีข้อความเข้ม */
+      }
+
+      .btn-secondary {
+        border: none;
+        /* ลบเส้นขอบออก */
+        background-color: #7a99e9;
+        /* เปลี่ยนเป็นสีที่คุณต้องการ */
+        color: #060135;
+        /* เปลี่ยนสีตัวอักษรเป็นสีเข้มเพื่อให้ตัดกับพื้นหลัง */
+        padding: 12px 30px;
+        /* เพิ่ม padding ด้านข้างเล็กน้อยเพื่อให้ปุ่มดูดีขึ้น */
+        font-weight: 600;
+        /* ทำให้ตัวอักษรหนาขึ้น */
+        font-size: 18px;
+        /* เพิ่มขนาดตัวอักษรให้ใหญ่ขึ้นเล็กน้อย */
+      }
+
+      /* --- Header / Navigation --- */
+      .main-header {
+        height: 96px;
+        /* กำหนดค่า padding แบบเต็ม (top right bottom left) */
+        padding: 24px 20px 24px 0;
+        /* <--- เพิ่มระยะขอบด้านขวา 20px */
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .main-header .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 100%;
+        padding: 0;
+      }
+
+      .logo {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 24px;
+        letter-spacing: 1px;
+      }
+
+      .main-nav ul {
+        list-style: none;
+        display: flex;
+        gap: 50px;
+      }
+
+      .main-nav a {
+        font-weight: 300;
+      }
+
+      /* --- Hero Section --- */
+      #hero .container {
+        width: 544;
+        height: 360;
+        display: flex;
+        justify-content: space-between;
+        top: 169px;
+        left: 120px;
+        padding-bottom: 22px;
+        gap: 40px;
+      }
+
+      .hero-content {
+        width: 544px;
+        transform: translateY(-7px);
+      }
+
+      .hero-content h1 {
+        font-size: 72px;
+        margin-bottom: 16px;
+        line-height: 1.1;
+      }
+
+      .hero-content p {
+        font-size: 18px;
+        font-weight: 300;
+        margin-bottom: 40px;
+        max-width: 480px;
+      }
+
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .hero-image {
+        width: 535px;
+        height: 669px;
+      }
+
+      .hero-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 27px;
+      }
+
+      /* --- About Me Section --- */
+      #about .container {
+        display: flex;
+        flex-direction: column;
+        /* จัดเรียงเนื้อหาหลักในแนวตั้ง (ส่วนข้อความ และ รูปภาพ) */
+        align-items: center;
+        /* จัดให้อยู่กลางแนวนอน */
+        gap: 60px;
+        /* ระยะห่างระหว่างส่วนข้อความกับรูปภาพ */
+      }
+
+      .about-top-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        /* <--- เปลี่ยนเป็นจัดชิดด้านบน */
+        gap: 40px;
+        width: 100%;
+      }
+
+      .about-heading h2 {
+        font-size: 101px;
+        line-height: 90%;
+      }
+
+      .about-content {
+        width: 652px;
+      }
+
+      .about-content p {
+        font-size: 20px;
+        font-weight: 300;
+        margin-bottom: 24px;
+      }
+
+      .about-content p.about-large-text {
+        font-size: 32px;
+        margin-bottom: 48px;
+      }
+
+      .about-bottom-image {
+        width: 1254px;
+        height: 709px;
+        left: 121px; /* Note: 'left' only works with a positioned element (e.g., position: relative, absolute, fixed) */
+        border-radius: 25px;
+        /* Angle and opacity are not standard CSS properties in this form. */
+        /* If you want to rotate, use transform: rotate(0deg); */
+        /* If you want to set opacity, use opacity: 1; (which is the default) */
+      }
+
+      /* --- My Capabilities Section --- */
+      #capabilities .container {
+        display: flex;
+        gap: 100px;
+        align-items: flex-start;
+      }
+
+      .capabilities-heading h2 {
+        font-size: 76px;
+        white-space: nowrap;
+        /* <-- เพิ่มบรรทัดนี้เพื่อบังคับให้อยู่ในบรรทัดเดียว */
+      }
+
+      .capabilities-content {
+        width: 100%;
+      }
+
+      .capabilities-content p {
+        font-size: 18px;
+        font-weight: 300;
+        margin-bottom: 32px;
+      }
+
+      .skills-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .skill-tag {
+        border: 1px solid var(--border-color);
+        padding: 10px 24px;
+        border-radius: 50px;
+        font-size: 16px;
+        font-weight: 300;
+      }
+
+      /* --- Experience Section --- */
+      #experience .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 40px;
+      }
+
+      .experience-heading {
+        width: 60%;
+      }
+
+      .experience-heading h2 {
+        font-size: 76px;
+      }
+
+      .experience-list {
+        width: 55%;
+      }
+
+      .experience-item {
+        margin-bottom: 40px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .experience-item:last-child {
+        margin-bottom: 0;
+        border-bottom: none;
+      }
+
+      /* เพิ่มส่วนนี้เพื่อจัดวางหัวข้อและวันที่ */
+      .experience-item .item-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+
+      .experience-item h3 {
+        font-size: 24px;
+      }
+
+      .experience-item .date {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.7);
+        margin: 0; /* เอา margin เดิมออก */
+      }
+
+      /* สไตล์สำหรับคำอธิบายใต้หัวข้อ */
+      .experience-item p {
+        margin-top: 12px;
+      }
+
+      /* --- Let's Connect (Contact) Section --- */
+      #contact .container {
+        display: flex;
+        justify-content: space-between;
+        gap: 40px;
+        padding-top: 80px;
+        padding-bottom: 82px;
+      }
+
+      .contact-info {
+        width: 627.5px;
+      }
+
+      .contact-info h2 {
+        font-size: 76px;
+        margin-bottom: 40px;
+      }
+
+      .contact-info p {
+        max-width: 400px;
+        margin-bottom: 40px;
+      }
+
+      .contact-form {
+        width: 627.5px;
+      }
+
+      .form-group {
+        margin-bottom: 24px;
+      }
+
+      .contact-form input,
+      .contact-form textarea {
+        width: 100%;
+        background-color: transparent;
+        border: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 12px 0;
+        color: var(--text-color);
+        font-family: "Poppins", sans-serif;
+        font-size: 16px;
+      }
+
+      .contact-form input::placeholder,
+      .contact-form textarea::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      .contact-form input:focus,
+      .contact-form textarea:focus {
+        outline: none;
+        border-bottom-color: var(--text-color);
+      }
+
+      .contact-form textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+
+      .contact-form .btn {
+        width: 100%;
+        border: none;
+        cursor: pointer;
+      }
+
+      /* --- Footer --- */
+      .main-footer {
+        text-align: center;
+        padding: 30px 0;
+        font-family: "Prompt", sans-serif;
+        font-weight: 500;
+        font-size: 16px;
+        color: #c7c7c7;
+        line-height: 160%;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="main-header">
+      <div class="container">
+        <a href="#" class="logo">Donpisit Sutthirotruksa</a>
+        <nav class="main-nav">
+          <ul>
+            <li><a href="#experience">Work</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="hero" class="section-divider">
+        <div class="container">
+          <div class="hero-content">
+            <h1>HI, I AM <br />Donpisit.S</h1>
+            <p>
+              นักพัฒนาเว็บไซต์ฝั่งฟรอนท์เอนด์จากประเทศไทย
+              ที่มีความหลงใหลในการสร้างเว็บไซต์ที่เข้าถึงได้และเป็นมิตรกับผู้ใช้
+            </p>
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-primary">CONTACT ME </a>
+              <div class="social-links">
+                <a href="#" class="social-icon"
+                  ><i class="fa-brands fa-linkedin"></i
+                ></a>
+                <a href="#" class="social-icon"
+                  ><i class="fa-brands fa-github"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div class="hero-image">
+            <img src="./images/Profile.jpg" alt="Portrait of Piyapan K." />
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section-divider">
+        <div class="container">
+          <div class="about-top-content">
+            <div class="about-heading">
+              <h2>ABOUT ME</h2>
+            </div>
+            <div class="about-content">
+              <p class="about-large-text">
+                ผมเป็นนักพัฒนาเว็บไซต์ฟรอนท์เอนด์ที่ทำงานอยู่ในกรุงเทพฯ
+                กำลังมองหาโอกาสที่น่าตื่นเต้น ในการ
+                ทำงานมีการศึกษาในด้านวิศวกรรมซอฟต์แวร์
+              </p>
+              <p>
+                ชอบในความรู้ความสามารถในการเข้าถึง (accessibility) เว็บไซต์
+                พัฒนาเว็บไซต์ในความกระตือรือร้นและอยากรู้
+                อยากเห็นเกี่ยวกับการเขียนโปรเจคต่างๆ
+                รวมถึงจัดเก็บข้อมูลของผู้ใช้งานกับ React.js
+                และการออกแบบระบบเว็บไซต์ที่แตกต่างกันไปในรูปแบบประเภทเกม
+                ฟรีเซนเตอร์และข้อมูลของถ่ายทอดสดเกม FIFA, Diablo
+                กำลังเริ่มปรับปรุงเพิ่มเติมคือพัฒนาบทความอยู่เสมอ
+              </p>
+              <div class="hero-actions">
+                <a href="#" class="btn btn-secondary">DOWNLOAD RESUME</a>
+                <div class="social-links">
+                  <a href="#" class="social-icon"
+                    ><i class="fa-brands fa-linkedin"></i
+                  ></a>
+                  <a href="#" class="social-icon"
+                    ><i class="fa-brands fa-github"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <img
+            src="./images/image02.png"
+            alt="A person working on a computer"
+            class="about-bottom-image"
+          />
+        </div>
+      </section>
+
+      <section id="capabilities" class="section-divider">
+        <div class="container">
+          <div class="capabilities-heading">
+            <h2>MY CAPABILITIES</h2>
+          </div>
+          <div class="capabilities-content">
+            <p>
+              ผมมองหาโอกาสในการเพิ่มทักษะใหม่ๆ อยู่เสมอ ทั้งการพัฒนาฟรอนท์เอนด์
+              แบล็กเอนต์ การออกแบบ UX/UI ฐานข้อมูล
+            </p>
+            <div class="skills-grid">
+              <span class="skill-tag">HTML</span>
+              <span class="skill-tag">CSS</span>
+              <span class="skill-tag">JAVASCRIPT</span>
+              <span class="skill-tag">FLUTTER</span>
+              <span class="skill-tag">DART</span>
+              <span class="skill-tag">IOT</span>
+              <span class="skill-tag">REACT</span>
+              <span class="skill-tag">DATABASE</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="section-divider">
+        <div class="container">
+          <div class="experience-heading">
+            <h2>MY EXPERIENCE</h2>
+          </div>
+          <div class="experience-list">
+            <div class="experience-item">
+              <div class="item-header">
+                <h3>Front-End Developer at Devgreat</h3>
+                <p class="date">NOV 2012 - PRESENT</p>
+              </div>
+              <p>
+                มีหน้าที่รับผิดชอบในการออกแบบและพัฒนาส่วนติดต่อผู้ใช้ (UI)
+                สำหรับเว็บแอปพลิเคชันต่างๆ โดยใช้เทคโนโลยีที่ทันสมัย เช่น React
+                และ Vue.js
+              </p>
+            </div>
+            <div class="experience-item">
+              <div class="item-header">
+                <h3>Front-End Intern</h3>
+                <p class="date">MAY 2021 - JUL 2021</p>
+              </div>
+              <p>
+                ร่วมทีมพัฒนาในการสร้างและทดสอบคอมโพเนนต์สำหรับระบบ Design System
+                ของบริษัท และเรียนรู้กระบวนการทำงานแบบ Agile
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container">
+          <div class="contact-info">
+            <h2>LET'S CONNECT</h2>
+            <p>
+              My inbox is always open. Whether you have a question or just want
+              to say hi, I’ll try my best to get back to you!
+            </p>
+            <div class="social-links">
+              <a href="#" class="social-icon"
+                ><i class="fa-brands fa-linkedin"></i
+              ></a>
+              <a href="#" class="social-icon"
+                ><i class="fa-brands fa-github"></i
+              ></a>
+              <a href="#" class="social-icon"
+                ><i class="fa-brands fa-x-twitter"></i
+              ></a>
+              <a href="#" class="social-icon"
+                ><i class="fa-brands fa-square-instagram"></i
+              ></a>
+            </div>
+          </div>
+          <form class="contact-form">
+            <div class="form-group">
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Name"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Email"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                placeholder="Subject"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Message"
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">SUBMIT</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="main-footer">
+      <p>© 2025 Created by SAU-Dev-Team</p>
+    </footer>
+  </body>
+</html>
